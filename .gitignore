@@ -7,11 +7,22 @@
 # Se comparten por Drive/OneDrive y se colocan en esta carpeta para probar los enlaces.
 /Catalogos/
 
+# Base de datos local (puede contener datos de prueba o reales)
+/backend/database.db
+/backend/*.db
+
 # Temporales del sistema y del proyecto
 /tmp/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
 
 # Dependencias y secretos
 node_modules/

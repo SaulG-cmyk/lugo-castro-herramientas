@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración - Lugo Castro Herramientas</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f0e9;
+            color: #191817;
+        }
+
+        header {
+            background: #191817;
+            color: white;
+            padding: 25px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header h2 {
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            margin: 8px 0 0;
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1400px;
+            margin: 40px auto;
+        }
+
+        .etiqueta {
+            color: #c4000b;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin: 15px 0 30px;
+        }
+
+        .estadisticas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .tarjeta {
+            background: white;
+            border: 1px solid #d8d3c9;
+            padding: 25px;
+        }
+
+        .tarjeta span {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .tarjeta h2 {
+            font-size: 40px;
+            margin: 15px 0 0;
+        }
+
+        .encabezado-tabla {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #191817;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c4000b;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+            background: white;
+            border: 1px solid #d8d3c9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #191817;
+            color: white;
+            text-align: left;
+            padding: 16px;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #e5e1da;
+            font-size: 14px;
+        }
+
+        tr:hover td {
+            background: #faf8f4;
+        }
+
+        .estado {
+            display: inline-block;
+            padding: 7px 12px;
+            background: #eee;
+            color: #333;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pendiente {
+            background: #fff0cf;
+            color: #926000;
+        }
+
+        .atendida {
+            background: #dff0df;
+            color: #276b32;
+        }
+
+        .detalle {
+            background: white;
+            border: 1px solid #d8d3c9;
+            margin-top: 25px;
+            padding: 25px;
+        }
+
+        .detalle p {
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        #mensaje {
+            margin-top: 20px;
+            color: #777;
+        }
+
+        @media (max-width: 700px) {
+            .estadisticas {
+                grid-template-columns: 1fr;
+            }
+
+            header h2 {
+                font-size: 16px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h2>LUGO CASTRO</h2>
+        <p>HERRAMIENTAS | Administración</p>
+    </div>
+
+    <a href="index.html">Volver al sitio</a>
+    <button id="cerrarSesion" type="button"
+    style="background: #c9000b; margin-left: 15px;">
+    Cerrar sesión
+</button>
+</header>
+
+<main>
+
+    <div class="etiqueta">PANEL ADMINISTRATIVO</div>
+
+    <h1>Gestión de cotizaciones</h1>
+
+    <section class="estadisticas">
+
+        <div class="tarjeta">
+            <span>Total de solicitudes</span>
+            <h2 id="totalSolicitudes">0</h2>
+        </div>
+
+        <div class="tarjeta">
+            <span>Cotizaciones pendientes</span>
+            <h2 id="totalPendientes">0</h2>
+        </div>
+
+        <div class="tarjeta">
+            <span>Cotizaciones atendidas</span>
+            <h2 id="totalAtendidas">0</h2>
+        </div>
+
+    </section>
+
+    <div class="encabezado-tabla">
+        <h2>Solicitudes recibidas</h2>
+        <button id="actualizar">Actualizar</button>
+    </div>
+
+    <div class="tabla-contenedor">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Folio</th>
+                    <th>Cliente</th>
+                    <th>Empresa</th>
+                    <th>Fecha (UTC)</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaCotizaciones"></tbody>
+        </table>
+
+    </div>
+
+    <p id="mensaje"></p>
+
+    <section id="detalleCotizacion" class="detalle" hidden>
+        <h2>Información de la solicitud</h2>
+
+        <p><strong>Folio:</strong> <span id="detalleFolio"></span></p>
+        <p><strong>Cliente:</strong> <span id="detalleNombre"></span></p>
+        <p><strong>Empresa:</strong> <span id="detalleEmpresa"></span></p>
+        <p><strong>Correo:</strong> <span id="detalleCorreo"></span></p>
+        <p><strong>Teléfono:</strong> <span id="detalleTelefono"></span></p>
+        <p><strong>Total:</strong> <span id="detalleTotal"></span></p>
+        <p><strong>Estado:</strong> <span id="detalleEstado"></span></p>
+
+        <strong>Comentarios:</strong>
+        <p id="detalleMensaje" style="white-space: pre-wrap;"></p>
+
+        <h3>Productos solicitados</h3>
+
+<div class="tabla-contenedor">
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Marca</th>
+                <th>Cantidad</th>
+                <th>Precio unitario</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+
+        <tbody id="tablaProductosDetalle"></tbody>
+    </table>
+</div>
+
+<p id="mensajeProductos"></p>
+
+        <button id="cerrarDetalle">Cerrar detalles</button>
+    </section>
+
+</main>
+
+<script>
+
+    function moneda(valor) {
+        return Number(valor).toLocaleString("es-MX", {
+            style: "currency",
+            currency: "MXN"
+        });
+    }
+
+    async function cargarCotizaciones() {
+
+        const mensaje = document.getElementById("mensaje");
+        const tabla = document.getElementById("tablaCotizaciones");
+
+        mensaje.textContent = "Cargando solicitudes...";
+
+        try {
+
+            const respuesta = await fetch("/api/admin/cotizaciones");
+
+            if (!respuesta.ok) {
+                throw new Error("No se pudieron consultar las cotizaciones.");
+            }
+
+            const cotizaciones = await respuesta.json();
+
+            document.getElementById("totalSolicitudes").textContent =
+                cotizaciones.length;
+
+            document.getElementById("totalPendientes").textContent =
+                cotizaciones.filter(c => c.estado === "Pendiente").length;
+
+            document.getElementById("totalAtendidas").textContent =
+                cotizaciones.filter(c => c.estado === "Atendida").length;
+
+            tabla.replaceChildren();
+
+            document.getElementById("detalleCotizacion").hidden = true;
+
+            cotizaciones.forEach(c => {
+
+                const fila = document.createElement("tr");
+
+                const valores = [
+                    "#" + String(c.id).padStart(3, "0"),
+                    c.nombre,
+                    c.empresa || "Sin empresa",
+                    c.fecha,
+                    moneda(c.total)
+                ];
+
+                valores.forEach(valor => {
+                    const celda = document.createElement("td");
+                    celda.textContent = valor;
+                    fila.appendChild(celda);
+                });
+
+                const celdaEstado = document.createElement("td");
+                const estado = document.createElement("span");
+
+                estado.className = "estado";
+
+                if (c.estado === "Pendiente") {
+                    estado.classList.add("pendiente");
+                }
+
+                if (c.estado === "Atendida") {
+                    estado.classList.add("atendida");
+                }
+
+                estado.textContent = c.estado;
+
+                celdaEstado.appendChild(estado);
+                fila.appendChild(celdaEstado);
+
+                const celdaAcciones = document.createElement("td");
+                const boton = document.createElement("button");
+
+                boton.textContent = "Ver detalles";
+
+                boton.addEventListener("click", () => {
+                    mostrarDetalle(c);
+                });
+
+                celdaAcciones.appendChild(boton);
+
+const botonEstado = document.createElement("button");
+
+botonEstado.textContent = c.estado === "Pendiente"
+    ? "Marcar atendida"
+    : "Marcar pendiente";
+
+botonEstado.style.marginLeft = "8px";
+botonEstado.style.marginTop = "5px";
+
+botonEstado.style.backgroundColor = c.estado === "Pendiente"
+    ? "#276b32"
+    : "#926000";
+
+botonEstado.addEventListener("click", () => {
+    cambiarEstado(c.id, c.estado);
+});
+
+celdaAcciones.appendChild(botonEstado);
+fila.appendChild(celdaAcciones);
+
+                tabla.appendChild(fila);
+
+            });
+
+            mensaje.textContent = cotizaciones.length === 0
+                ? "No hay cotizaciones registradas."
+                : "";
+
+        } catch (error) {
+
+            tabla.replaceChildren();
+
+            document.getElementById("detalleCotizacion").hidden = true;
+
+            ["totalSolicitudes", "totalPendientes", "totalAtendidas"]
+                .forEach(id => {
+                    document.getElementById(id).textContent = "-";
+                });
+
+            mensaje.textContent = "Error: " + error.message;
+
+            console.error(error);
+        }
+    }
+
+   async function cambiarEstado(folio, estadoActual) {
+
+    const nuevoEstado = estadoActual === "Pendiente"
+        ? "Atendida"
+        : "Pendiente";
+
+    const confirmar = confirm(
+        "¿Deseas cambiar el estado de la cotización #" +
+        folio + " a " + nuevoEstado + "?"
+    );
+
+    if (!confirmar) {
+        return;
+    }
+
+    try {
+
+        const respuesta = await fetch(
+            "/api/admin/cotizaciones/" + folio + "/estado",
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    estado: nuevoEstado
+                })
+            }
+        );
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(resultado.error || "Error al actualizar");
+        }
+
+        alert("Estado actualizado correctamente.");
+
+        await cargarCotizaciones();
+
+    } catch (error) {
+
+        alert("Error: " + error.message);
+
+    }
+}
+
+async function mostrarDetalle(c) {
+
+    document.getElementById("detalleFolio").textContent = c.id;
+    document.getElementById("detalleNombre").textContent = c.nombre;
+    document.getElementById("detalleEmpresa").textContent = c.empresa;
+    document.getElementById("detalleCorreo").textContent = c.correo;
+    document.getElementById("detalleTelefono").textContent = c.telefono;
+    document.getElementById("detalleTotal").textContent = moneda(c.total);
+    document.getElementById("detalleEstado").textContent = c.estado;
+    document.getElementById("detalleMensaje").textContent = c.mensaje;
+
+    const detalle = document.getElementById("detalleCotizacion");
+    const tabla = document.getElementById("tablaProductosDetalle");
+    const mensaje = document.getElementById("mensajeProductos");
+
+    detalle.hidden = false;
+    tabla.replaceChildren();
+
+    mensaje.textContent = "Cargando productos...";
+
+    detalle.scrollIntoView({ behavior: "smooth" });
+
+    try {
+
+        const respuesta = await fetch(
+            "/api/admin/cotizaciones/" + c.id + "/detalle"
+        );
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudieron consultar los productos.");
+        }
+
+        const productos = await respuesta.json();
+
+        productos.forEach(p => {
+
+            const fila = document.createElement("tr");
+
+            const valores = [
+                p.nombre,
+                p.marca,
+                p.cantidad,
+                moneda(p.precio_unitario),
+                moneda(p.subtotal)
+            ];
+
+            valores.forEach(valor => {
+                const celda = document.createElement("td");
+                celda.textContent = valor;
+                fila.appendChild(celda);
+            });
+
+            tabla.appendChild(fila);
+        });
+
+        mensaje.textContent = productos.length === 0
+            ? "No hay productos registrados."
+            : "";
+
+    } catch (error) {
+
+        mensaje.textContent = "Error: " + error.message;
+
+    }
+}
+
+
+    document.getElementById("actualizar")
+        .addEventListener("click", cargarCotizaciones);
+
+    document.getElementById("cerrarDetalle")
+        .addEventListener("click", () => {
+            document.getElementById("detalleCotizacion").hidden = true;
+        });
+
+    cargarCotizaciones();
+document.getElementById("cerrarSesion").addEventListener("click", async () => {
+
+    const confirmar = confirm("¿Deseas cerrar sesión?");
+
+    if (!confirmar) {
+        return;
+    }
+
+    try {
+
+        const respuesta = await fetch("/api/admin/logout", {
+            method: "POST"
+        });
+
+        if (!respuesta.ok && respuesta.status !== 401) {
+            throw new Error("No se pudo cerrar la sesión.");
+        }
+
+        window.location.replace("/login");
+
+    } catch (error) {
+
+        alert("Error: " + error.message);
+
+    }
+
+});
+</script>
+
+</body>
+</html>

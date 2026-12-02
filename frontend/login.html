@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión - Lugo Castro Herramientas</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2efe8;
+            color: #191817;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login {
+            width: 100%;
+            max-width: 460px;
+            background: white;
+            border: 1px solid #d8d2c8;
+            padding: 45px;
+        }
+
+        .logo {
+            display: block;
+            max-width: 260px;
+            width: 100%;
+            margin: 0 auto 35px;
+        }
+
+        .etiqueta {
+            color: #c9000b;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin: 15px 0;
+        }
+
+        .descripcion {
+            color: #777;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d8d2c8;
+            background: #f8f6f2;
+            font-size: 16px;
+            margin-bottom: 22px;
+        }
+
+        input:focus {
+            outline: 1px solid #191817;
+        }
+
+        button {
+            width: 100%;
+            border: none;
+            background: #191817;
+            color: white;
+            padding: 17px;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c9000b;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        #mensaje {
+            color: #c9000b;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .volver {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #777;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .volver:hover {
+            color: #c9000b;
+        }
+
+        .pie {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login">
+
+        <img
+            src="/frontend/assets/logo-marca.png"
+            alt="Lugo Castro Herramientas"
+            class="logo"
+        >
+
+        <span class="etiqueta">
+            PANEL ADMINISTRATIVO
+        </span>
+
+        <h1>Iniciar sesión</h1>
+
+        <p class="descripcion">
+            Ingresa tus credenciales para acceder
+            a la gestión de cotizaciones.
+        </p>
+
+        <form id="formLogin">
+
+            <label for="usuario">USUARIO</label>
+
+            <input
+                type="text"
+                id="usuario"
+                placeholder="Nombre de usuario"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">CONTRASEÑA</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Contraseña"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" id="botonLogin">
+                INICIAR SESIÓN
+            </button>
+
+            <p id="mensaje" role="alert"></p>
+
+        </form>
+
+        <a href="/frontend/" class="volver">
+            Volver al sitio web
+        </a>
+
+        <div class="pie">
+            Lugo Castro Herramientas | Administración
+        </div>
+
+    </main>
+
+    <script>
+
+        const formulario = document.getElementById("formLogin");
+        const mensaje = document.getElementById("mensaje");
+        const boton = document.getElementById("botonLogin");
+
+        formulario.addEventListener("submit", async e => {
+
+            e.preventDefault();
+
+            mensaje.textContent = "";
+
+            const usuario = document
+                .getElementById("usuario").value.trim();
+
+            const password = document
+                .getElementById("password").value;
+
+            boton.disabled = true;
+            boton.textContent = "VERIFICANDO...";
+
+            try {
+
+                const respuesta = await fetch("/api/admin/login", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        usuario: usuario,
+                        password: password
+                    })
+
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok) {
+
+                    throw new Error(
+                        resultado.error || "Error al iniciar sesión"
+                    );
+
+                }
+
+                window.location.replace("/frontend/admin.html");
+
+            } catch (error) {
+
+                mensaje.textContent = error.message;
+
+            } finally {
+
+                boton.disabled = false;
+                boton.textContent = "INICIAR SESIÓN";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

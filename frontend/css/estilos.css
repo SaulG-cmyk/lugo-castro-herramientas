@@ -690,4 +690,11 @@ em, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; le
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
+
+}
+
+/* Mostrar siempre los productos */
+.product.reveal {
+    opacity: 1 !important;
+    transform: none !important;
 }
