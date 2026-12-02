@@ -2,6 +2,8 @@
 
 Sitio para **Lugo Castro Herramientas S.A. de C.V.**, distribuidor de herramienta profesional, abrasivos, medición y maquinaria en México.
 
+**Sitio desplegado:** https://luar.pythonanywhere.com/
+
 El proyecto incluye un **frontend** (HTML/CSS/JS sin frameworks) y un **backend** en Flask + SQLite para productos, cotizaciones y panel de administración.
 
 ## Estructura
