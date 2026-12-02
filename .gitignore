@@ -30,3 +30,7 @@ vendor/
 .env
 .env.*
 !.env.example
+# Recursos originales / documentos (no código fuente del sitio)
+/Logos/
+/LogosLugo/
+/Proyecto/
