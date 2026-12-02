@@ -293,6 +293,20 @@
 
 <script>
 
+    let csrfToken = "";
+
+    async function obtenerToken() {
+        try {
+            const respuesta = await fetch("/api/admin/sesion");
+            if (respuesta.ok) {
+                const datos = await respuesta.json();
+                csrfToken = datos.csrfToken || "";
+            }
+        } catch (e) {
+            console.error("No se pudo obtener token CSRF", e);
+        }
+    }
+
     function moneda(valor) {
         return Number(valor).toLocaleString("es-MX", {
             style: "currency",
@@ -444,7 +458,8 @@ fila.appendChild(celdaAcciones);
             {
                 method: "PUT",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": csrfToken
                 },
                 body: JSON.stringify({
                     estado: nuevoEstado
@@ -544,7 +559,7 @@ async function mostrarDetalle(c) {
             document.getElementById("detalleCotizacion").hidden = true;
         });
 
-    cargarCotizaciones();
+    obtenerToken().then(() => cargarCotizaciones());
 document.getElementById("cerrarSesion").addEventListener("click", async () => {
 
     const confirmar = confirm("¿Deseas cerrar sesión?");
@@ -556,7 +571,8 @@ document.getElementById("cerrarSesion").addEventListener("click", async () => {
     try {
 
         const respuesta = await fetch("/api/admin/logout", {
-            method: "POST"
+            method: "POST",
+            headers: { "X-CSRF-Token": csrfToken }
         });
 
         if (!respuesta.ok && respuesta.status !== 401) {
