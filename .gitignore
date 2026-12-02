@@ -1,0 +1,20 @@
+# Entregables y comprimidos
+*.zip
+*.7z
+*.rar
+
+# Catálogos PDF: pesan ~865 MB y GitHub rechaza archivos >100 MB.
+# Se comparten por Drive/OneDrive y se colocan en esta carpeta para probar los enlaces.
+/Catalogos/
+
+# Temporales del sistema y del proyecto
+/tmp/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Dependencias y secretos
+node_modules/
+vendor/
+.env
+.env.*

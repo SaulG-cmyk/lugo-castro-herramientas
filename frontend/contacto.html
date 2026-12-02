@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contacto — Lugo Castro Herramientas</title>
+<meta name="description" content="Contacta a Lugo Castro Herramientas: teléfono, correo, horarios y ubicación. Envíos a toda la República Mexicana." />
+<meta name="theme-color" content="#f5f2ec" />
+<link rel="icon" type="image/png" href="assets/logo-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<div class="topbar">
+  <div class="contenedor topbar-in">
+    <span class="topbar-item"><span class="dot"></span> Distribuidor industrial · Ciudad de México</span>
+    <span class="topbar-item topbar-hide">Envío a toda la República</span>
+    <a class="topbar-item" href="tel:+525512345678">55 1234 5678</a>
+  </div>
+</div>
+
+<header class="header">
+  <div class="contenedor header-in">
+    <a class="brand" href="index.html" aria-label="Lugo Castro Herramientas — Inicio">
+      <img class="brand-mark" src="assets/logo-marca.png" alt="" />
+      <span class="brand-text"><b>Lugo Castro</b><small>Herramientas</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navegación principal">
+      <a href="catalogo.html">Catálogo</a>
+      <a href="marcas.html">Marcas</a>
+      <a href="catalogos.html">Catálogos</a>
+      <a href="cotizar.html">Cotizar</a>
+      <a href="contacto.html" class="activo">Contacto</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="btnBuscar" aria-label="Buscar producto" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      </button>
+      <a href="cotizar.html" class="btn btn-dark btn-sm">Cotizar <span class="badge-count contador-carrito">0</span></a>
+      <button class="menu-btn" id="menuMovil" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="search-panel" id="searchPanel">
+    <form class="contenedor search-form" action="catalogo.html" method="get" role="search">
+      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input type="search" name="q" placeholder="Buscar producto, marca o categoría…" aria-label="Buscar en el catálogo" />
+      <button type="submit" class="btn btn-dark btn-sm">Buscar</button>
+      <button type="button" class="search-close" id="cerrarBuscar">Cerrar</button>
+    </form>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="page-hero">
+    <div class="contenedor">
+      <nav class="crumbs" aria-label="Migas de pan">
+        <a href="index.html">Inicio</a><span class="sep">/</span><span>Contacto</span>
+      </nav>
+      <div class="page-hero-grid">
+        <h1>Hablemos de tu pedido</h1>
+        <p>Asesoría técnica, existencias y pedidos especiales. Respondemos en menos de 24 horas en días hábiles.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="contenedor contact-grid">
+      <div>
+        <span class="kicker">Información</span>
+        <h2 style="font-size: clamp(1.8rem, 3vw, 2.6rem); margin-top: .8rem;">Estamos para ayudarte.</h2>
+        <div class="contact-list">
+          <div class="contact-row">
+            <span>Teléfono</span>
+            <p><a href="tel:+525512345678">55 1234 5678</a><br />Lun – Sáb · 9:00 – 18:00</p>
+          </div>
+          <div class="contact-row">
+            <span>Correo</span>
+            <p><a href="mailto:ventas@lugocastro.com.mx">ventas@lugocastro.com.mx</a><br />Cotizaciones y pedidos</p>
+          </div>
+          <div class="contact-row">
+            <span>Ubicación</span>
+            <p>Ciudad de México, México<br />Atención a todo el país</p>
+          </div>
+          <div class="contact-row">
+            <span>Mayoreo</span>
+            <p>Precios especiales para ferreterías, talleres y obras.<br />Solicita tu lista por correo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <h2>Envíanos un mensaje</h2>
+        <form id="formContacto">
+          <div class="form-grid">
+            <div class="field">
+              <label for="nombre">Nombre *</label>
+              <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="email">Correo *</label>
+              <input id="email" name="email" type="email" required placeholder="correo@ejemplo.com" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="telefono">Teléfono</label>
+              <input id="telefono" name="telefono" type="tel" placeholder="(55) 0000 0000" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="asunto">Asunto</label>
+              <select id="asunto" name="asunto">
+                <option>Cotización</option>
+                <option>Soporte técnico</option>
+                <option>Pedidos especiales</option>
+                <option>Mayoreo</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="mensaje">Mensaje *</label>
+              <textarea id="mensaje" name="mensaje" required placeholder="¿En qué podemos ayudarte? Incluye medidas, marcas o números de parte si los tienes."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-dark btn-block">Enviar mensaje
+            <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="form-note">* Campos obligatorios. Tus datos solo se usan para atender tu solicitud.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="contenedor">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img class="brand-mark" src="assets/logo-marca.png" alt="" />
+          <span class="brand-text"><b>Lugo Castro</b><small>Herramientas</small></span>
+        </a>
+        <p>Distribución de herramienta, abrasivos, baleros y maquinaria para ferreterías, talleres e industria en todo México.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Catálogo</h4>
+        <ul>
+          <li><a href="catalogo.html">Productos</a></li>
+          <li><a href="marcas.html">Marcas</a></li>
+          <li><a href="catalogos.html">Catálogos PDF</a></li>
+          <li><a href="cotizar.html">Cotizador</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="cotizar.html">Cotización en línea</a></li>
+          <li><a href="contacto.html">Asesoría técnica</a></li>
+          <li><a href="contacto.html">Envíos y entregas</a></li>
+          <li><a href="contacto.html">Mayoreo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <div class="contact-line"><span>Teléfono</span><a href="tel:+525512345678">55 1234 5678</a></div>
+        <div class="contact-line"><span>Correo</span><a href="mailto:ventas@lugocastro.com.mx">ventas@lugocastro.com.mx</a></div>
+        <div class="contact-line"><span>Horario</span><p>Lun – Sáb · 9:00 – 18:00</p></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Lugo Castro Herramientas S.A. de C.V.</span>
+      <span>Propuesta de frontend · Diseño editorial</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
